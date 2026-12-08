@@ -270,6 +270,9 @@ ul, ol { padding: 0; list-style: none; }
 .adesivo-z:hover { transform: rotate(0deg) scale(1.02); }
 .adesivo-z img { width: 100%; aspect-ratio: 1; object-fit: contain; }
 .adesivo-z-legenda { font: 900 clamp(1rem, 4.4vw, 1.5rem)/1.03 var(--titulo); text-transform: uppercase; letter-spacing: -.025em; text-align: center; }
+/* figura sem legenda: só o logo pequeno, para dizer de quem é */
+.adesivo-z-marca { display: block; width: 24%; padding: 8px 0 6px; }
+.adesivo-z-marca svg { display: block; width: 100%; height: auto; fill: currentColor; }
 .zoa-dados { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: .9375rem; line-height: 1.3; }
 .zoa-dados span:last-child { font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* a zoeira é onde a colagem fica mais solta: o título também entorta */
