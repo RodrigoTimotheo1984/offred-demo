@@ -1,7 +1,7 @@
-/* OFFRED · protótipo v2. Sacola guardada no navegador; nada é enviado a servidor nenhum. */
+/* OFFRED · protótipo v4. Sacola guardada no navegador; nada é enviado a servidor nenhum. */
 (() => {
   const PRODUTOS = window.OFFRED_PRODUTOS || {};
-  const CHAVE = "offred-sacola-v2";
+  const CHAVE = "offred-sacola-v4";
   const FRETE_GRATIS = 299;
   const real = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const $ = (s, el = document) => el.querySelector(s);
@@ -9,12 +9,18 @@
   const parado = location.search.includes("parado");   // ?parado: sem animação, para captura de tela
   const semMovimento = parado || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- a chave do vermelho: tenta ligar, não liga ---------- */
+  /* ---------- as chaves da casa: o que está desligado não liga, o que está ligado não desliga ---------- */
   const FALAS = [
     "Não liga.",
     "Aqui o vermelho não se cria.",
     "Pode tentar de novo. Não liga.",
     "Essa chave só tem uma posição.",
+  ];
+  const FALAS_ON = [
+    "Não desliga.",
+    "Isso aqui fica ligado.",
+    "Pode tentar de novo. Não desliga.",
+    "Essa a gente não desliga.",
   ];
   let fala = 0;
   $$(".chave").forEach((chave) => {
@@ -25,7 +31,8 @@
       const alvo = document.getElementById(chave.dataset.fala);
       if (!alvo) return;
       if (!alvo.dataset.padrao) alvo.dataset.padrao = alvo.textContent;
-      alvo.textContent = FALAS[fala++ % FALAS.length];
+      const falas = chave.getAttribute("aria-checked") === "true" ? FALAS_ON : FALAS;
+      alvo.textContent = falas[fala++ % falas.length];
       alvo.classList.add("fala");
       clearTimeout(alvo._volta);
       if (alvo.dataset.padrao.trim()) {
@@ -34,20 +41,11 @@
     });
   });
 
-  /* ---------- a fita de censura: tapa a palavra e se solta quando a seção aparece ---------- */
-  const art5 = $(".art5");
-  if (art5 && !semMovimento && "IntersectionObserver" in window) {
-    const frase = $(".art5-frase", art5);
-    const jaVisivel = frase.getBoundingClientRect().top < innerHeight * 0.7;
-    if (!jaVisivel) {
-      art5.classList.add("arma");
-      const olho = new IntersectionObserver(([e]) => {
-        if (!e.isIntersecting) return;
-        olho.disconnect();
-        setTimeout(() => { art5.classList.add("solta"); art5.classList.remove("arma"); }, 650);
-      }, { threshold: 0.9 });
-      olho.observe(frase);
-    }
+  /* ---------- a fita de censura: tapa a palavra e é arrancada quando a página abre ---------- */
+  const abre = $(".abre");
+  if (abre && $(".fita", abre) && !semMovimento) {
+    abre.classList.add("arma");
+    setTimeout(() => { abre.classList.add("solta"); abre.classList.remove("arma"); }, 1100);
   }
 
   /* ---------- sacola ---------- */
@@ -83,7 +81,7 @@
         <img src="img/${p.img}.webp" alt="" width="84" height="105" loading="lazy">
         <div class="item-dados">
           <a class="item-nome" href="${p.url}">${p.nome}</a>
-          <span class="nota">${i.tam === "Único" ? "Tamanho único" : "Tamanho " + i.tam}</span>
+          <span class="nota">${i.tam === "Único" ? "Modelo único" : "Tamanho " + i.tam}</span>
           <div class="item-linha">
             <span class="quantia">
               <button type="button" data-acao="menos" data-n="${n}" aria-label="Tirar uma unidade de ${p.nome}">${ICONE.menos}</button>
@@ -164,7 +162,7 @@
     new IntersectionObserver(([e]) => { barra.hidden = e.isIntersecting; }).observe(botaoCompra);
   }
 
-  /* ---------- filtros da coleção (também pelo endereço: colecao.html#bones) ---------- */
+  /* ---------- filtros da coleção, por tipo ou por linha (também pelo endereço: colecao.html#zoeira) ---------- */
   const filtros = $$(".filtro");
   function filtrar(cat) {
     const botao = filtros.find((f) => f.dataset.cat === cat) || filtros[0];
@@ -172,7 +170,7 @@
     cat = botao.dataset.cat;
     filtros.forEach((x) => x.setAttribute("aria-pressed", x === botao));
     let n = 0;
-    $$(".peca[data-cat]").forEach((l) => { l.hidden = cat !== "tudo" && l.dataset.cat !== cat; if (!l.hidden) n++; });
+    $$(".peca[data-cat]").forEach((l) => { l.hidden = cat !== "tudo" && !l.dataset.cat.split(" ").includes(cat); if (!l.hidden) n++; });
     const conta = $("#filtro-conta");
     if (conta) conta.textContent = `${n} ${n === 1 ? "peça" : "peças"}`;
   }
