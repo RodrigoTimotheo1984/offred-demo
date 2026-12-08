@@ -172,13 +172,12 @@ ul, ol { padding: 0; list-style: none; }
   box-shadow: 5px 5px 0 rgb(17 17 17 / .9); transform: rotate(var(--gira, 0deg));
 }
 .adesivo .vazado { -webkit-text-stroke-width: max(1.2px, .05em); letter-spacing: .03em; }
-.adesivo-preto { background: var(--preto); color: var(--branco); outline: 3px solid var(--branco); }
 .tecla { position: relative; display: inline-block; flex: none; width: 1.75em; height: .9em; margin: 0 .34em; border: .12em solid currentColor; border-radius: 1em; }
 .tecla::after { content: ""; position: absolute; top: 50%; left: .1em; width: .44em; height: .44em; margin-top: -.22em; border: .12em solid currentColor; border-radius: 50%; box-sizing: border-box; }
 .tecla.on::after { left: auto; right: .1em; background: currentColor; }
 .tecla.on::before { content: ""; position: absolute; top: 50%; left: .2em; width: .2em; height: .2em; margin-top: -.1em; border-radius: 50%; background: var(--fita); }
 .ad-1 { right: 4%; top: 7%; --gira: 7deg; }
-.ad-2 { left: 3%; top: 43%; --gira: -5deg; }
+.adesivo .risco-r { text-decoration: line-through; text-decoration-color: var(--fita); text-decoration-thickness: .13em; }
 .ad-3 { right: 5%; bottom: 20%; --gira: -9deg; }
 @media (min-width: 900px) {
   .abre { grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); min-height: clamp(560px, calc(100svh - 114px), 780px); }
@@ -193,7 +192,6 @@ ul, ol { padding: 0; list-style: none; }
   .adesivo { font-size: clamp(1rem, 1.55vw, 1.45rem); box-shadow: 7px 7px 0 rgb(17 17 17 / .9); }
   .rabisco { display: block; position: absolute; left: 1%; top: 15%; width: 19%; color: var(--preto); }
   .ad-1 { right: 5%; top: 9%; }
-  .ad-2 { left: -4%; top: 43%; }
   .selo-ia { right: 12px; bottom: 12px; }
 }
 
@@ -221,24 +219,6 @@ ul, ol { padding: 0; list-style: none; }
 .peca-pix { font-size: .875rem; color: var(--apoio); font-variant-numeric: tabular-nums; }
 @media (min-width: 900px) { .vitrine { grid-template-columns: repeat(4, 1fr); gap: 48px 24px; } .peca-dados { padding-top: 14px; } }
 
-/* ---------- liga o que presta, desliga o resto ---------- */
-.quadro { display: grid; gap: 32px; margin-bottom: clamp(44px, 6vw, 80px); }
-.quadro-texto { display: grid; gap: 18px; align-content: start; }
-.quadro .titulo { font-size: clamp(2rem, 7.6vw, 4.5rem); }
-.quadro-fala { min-height: 1.5em; font-weight: 600; }
-.quadro-chaves { display: grid; gap: 0 28px; align-content: start; border-top: 1px solid var(--grafite); }
-.quadro-coluna { display: grid; align-content: start; }
-.chave.linha {
-  justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; margin: 0; padding: 12px 0; border-bottom: 1px solid var(--grafite);
-  font: 900 1.125rem/1.1 var(--titulo); text-transform: uppercase; letter-spacing: -.01em; text-align: left;
-}
-.chave.linha .chave-palavra { flex: 1; min-width: 0; white-space: nowrap; }
-.chave.linha .chave-palavra.vazado { letter-spacing: .03em; -webkit-text-stroke-width: 1.4px; }
-.chave.linha .chave-estado { opacity: 1; min-width: 2.3em; }
-@media (min-width: 560px) { .quadro-chaves { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 900px) { .chave.linha { font-size: 1.25rem; min-height: 64px; } }
-/* lado a lado só quando as duas colunas de chaves cabem sem quebrar a palavra */
-@media (min-width: 1200px) { .quadro { grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; } }
 
 /* ---------- faixas de bandeira: título, texto e uma foto colada ---------- */
 .faixa-cabeca { display: grid; gap: 36px; align-items: center; margin-bottom: clamp(44px, 6vw, 80px); }
@@ -440,4 +420,16 @@ ul, ol { padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* por dentro: as peças discretas, com a frase escondida (no lugar das oito chaves) */
+.dentro-grade { display: grid; gap: clamp(20px, 3vw, 40px); align-items: end; margin-bottom: clamp(48px, 7vw, 96px); }
+.dentro-texto .corpo { max-width: 38ch; margin-top: 20px; color: var(--branco); opacity: .86; }
+.dentro-foto { position: relative; margin: 0; }
+.dentro-foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.dentro-foto figcaption { margin-top: 12px; font-size: .9375rem; color: var(--branco); opacity: .8; }
+.dentro-foto .selo-ia { position: absolute; right: 8px; bottom: 42px; }
+@media (min-width: 900px) {
+  .dentro-grade { grid-template-columns: 1.1fr 1fr 1fr; }
+  .dentro-foto:last-child { transform: translateY(48px); }
 }
