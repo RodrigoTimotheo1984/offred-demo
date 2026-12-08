@@ -178,7 +178,7 @@ ul, ol { padding: 0; list-style: none; }
 .tecla.on::after { left: auto; right: .1em; background: currentColor; }
 .tecla.on::before { content: ""; position: absolute; top: 50%; left: .2em; width: .2em; height: .2em; margin-top: -.1em; border-radius: 50%; background: var(--fita); }
 .ad-1 { right: 4%; top: 7%; --gira: 7deg; }
-.ad-2 { left: 3%; top: 47%; --gira: -5deg; }
+.ad-2 { left: 3%; top: 43%; --gira: -5deg; }
 .ad-3 { right: 5%; bottom: 20%; --gira: -9deg; }
 @media (min-width: 900px) {
   .abre { grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); min-height: clamp(560px, calc(100svh - 114px), 780px); }
@@ -193,7 +193,7 @@ ul, ol { padding: 0; list-style: none; }
   .adesivo { font-size: clamp(1rem, 1.55vw, 1.45rem); box-shadow: 7px 7px 0 rgb(17 17 17 / .9); }
   .rabisco { display: block; position: absolute; left: 1%; top: 15%; width: 19%; color: var(--preto); }
   .ad-1 { right: 5%; top: 9%; }
-  .ad-2 { left: -4%; top: 45%; }
+  .ad-2 { left: -4%; top: 43%; }
   .selo-ia { right: 12px; bottom: 12px; }
 }
 
