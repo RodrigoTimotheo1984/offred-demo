@@ -143,6 +143,8 @@ ul, ol { padding: 0; list-style: none; }
 .abre-texto { position: relative; z-index: 2; display: grid; gap: 14px; justify-items: start; padding: 32px var(--margem) 12px; }
 .abre-frase { font: 900 clamp(1.75rem, 9.4vw, 4.25rem)/1.02 var(--titulo); text-transform: uppercase; letter-spacing: -.03em; padding-bottom: 1.25em; }
 .abre-frase > span { display: block; }
+.abre-slogan { padding-bottom: .55em; }
+.abre-slogan .vazado { -webkit-text-stroke-width: max(2px, .034em); }
 .abre-fonte { font-size: .875rem; color: var(--apoio); }
 .abre-sub { font-size: 1.125rem; line-height: 1.4; max-width: 32ch; text-wrap: pretty; }
 .abre-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
@@ -289,6 +291,8 @@ ul, ol { padding: 0; list-style: none; }
 /* ---------- chamada do manifesto ---------- */
 .chamada { display: grid; gap: 28px; justify-items: start; }
 .chamada .titulo { font-size: clamp(2.25rem, 9vw, 6rem); }
+.chamada .titulo-art5 { font-size: clamp(1.875rem, 6.4vw, 4.25rem); max-width: 16ch; }
+.chamada .abre-fonte { margin-top: -12px; }
 
 /* ---------- aviso de abertura ---------- */
 .aviso { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -346,7 +350,6 @@ ul, ol { padding: 0; list-style: none; }
 .ficha { border-top: 1px solid var(--preto); }
 .ficha div { display: grid; grid-template-columns: 9em 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--cinza-2); }
 .ficha dt { color: var(--apoio); }
-.ficha-vermelho dd::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .5em; border-radius: 50%; background: var(--fita); vertical-align: .08em; }
 .dobras { border-top: 1px solid var(--preto); }
 .dobra { border-bottom: 1px solid var(--cinza-2); }
 .dobra summary { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; cursor: pointer; font-weight: 600; list-style: none; }
@@ -378,8 +381,6 @@ ul, ol { padding: 0; list-style: none; }
 /* no computador a faixa é 2:1: cabe do alto do cabelo até a frase do peito */
 @media (min-width: 900px) { .manifesto-faixa { aspect-ratio: 2 / 1; } .manifesto-faixa img { object-position: 50% 21%; } }
 .manifesto-fecho { display: grid; gap: 28px; justify-items: start; padding-top: clamp(28px, 5vw, 56px); border-top: 1px solid var(--grafite); }
-.manifesto-fecho > svg { width: min(100%, 420px); height: auto; fill: var(--branco); display: block; }
-.manifesto-fecho > svg .desligado { fill: var(--fita); }
 
 /* ---------- sacola (gaveta) ---------- */
 .gaveta {
