@@ -170,7 +170,7 @@
     cat = botao.dataset.cat;
     filtros.forEach((x) => x.setAttribute("aria-pressed", x === botao));
     let n = 0;
-    $$(".peca[data-cat]").forEach((l) => { l.hidden = cat !== "tudo" && !l.dataset.cat.split(" ").includes(cat); if (!l.hidden) n++; });
+    $$(".peca[data-cat]").forEach((l) => { l.hidden = cat !== "tudo" && !l.dataset.cat.split(" ").includes(cat); if (!l.hidden && !l.classList.contains("peca-divisor")) n++; });
     const conta = $("#filtro-conta");
     if (conta) conta.textContent = `${n} ${n === 1 ? "peça" : "peças"}`;
   }
