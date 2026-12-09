@@ -275,7 +275,10 @@ ul, ol { padding: 0; list-style: none; }
   .zoeira-modelo .bloco { left: 8%; right: 10%; top: 16%; }
   .zoeira-modelo .heroi { height: 88%; left: 48%; }
   .adesivo-z-legenda { font-size: clamp(1rem, 1.55vw, 1.5rem); }
+  .zoeira-pecas { grid-area: parede; max-width: 680px; }   /* a foto do modelo invade a coluna à direita */
+  .zoeira-pecas .vitrine { grid-template-columns: repeat(3, 1fr); }
 }
+.zoeira-pecas { position: relative; }
 
 /* ---------- no corpo ---------- */
 .corpo-fotos { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; margin: 0 calc(var(--margem) * -1); padding: 0 var(--margem) 8px; scroll-padding-left: var(--margem); }
