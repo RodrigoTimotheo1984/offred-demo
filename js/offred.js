@@ -122,7 +122,7 @@
       if (!b) return;
       const acao = b.dataset.acao, n = +b.dataset.n;
       if (acao === "fechar") return gaveta.close();
-      if (acao === "pedido") { nota.textContent = "Isto é um protótipo: o pagamento entra na próxima fase. Nada foi cobrado."; nota.classList.add("fala"); return; }
+      if (acao === "pedido") { nota.textContent = "O pagamento entra na próxima fase. Nada foi cobrado."; nota.classList.add("fala"); return; }
       if (acao === "mais") itens[n].qtd += 1;
       if (acao === "menos") itens[n].qtd -= 1;
       if (acao === "tirar" || itens[n].qtd < 1) itens.splice(n, 1);
@@ -188,7 +188,7 @@
   const aviso = $("#aviso-form");
   aviso?.addEventListener("submit", (e) => {
     e.preventDefault();
-    $("#aviso-retorno").textContent = "Protótipo: nenhum e-mail foi enviado nem guardado.";
+    $("#aviso-retorno").textContent = "O cadastro abre junto com a loja.";
     aviso.reset();
   });
 
